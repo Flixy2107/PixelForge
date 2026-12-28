@@ -61,7 +61,7 @@
   });
 
   const initialHash = location.hash.replace("#", "");
-  if (["colors", "gradients", "fonts", "components"].includes(initialHash)) {
+  if (["colors", "gradients", "fonts", "components", "contrast", "shadows", "radius", "playground", "inspiration"].includes(initialHash)) {
     activateTab(initialHash);
   }
 
@@ -814,10 +814,109 @@
     dot.addEventListener("click", () => setComponentAccent(dot.dataset.color));
   });
 
+
+  // ---------- 5. CONTRAST CHECKER ----------
+  const contrastState = { fg: "#FFFFFF", bg: "#6D45D9" };
+  function renderContrast() {
+    const ratio = contrastRatio(contrastState.fg, contrastState.bg);
+    const pass = (value) => value ? "Pass" : "Needs work";
+    const normal = ratio >= 4.5, large = ratio >= 3, aaa = ratio >= 7;
+    $("#contrast-preview").style.background = contrastState.bg;
+    $("#contrast-preview").style.color = contrastState.fg;
+    $("#contrast-ratio").textContent = `${ratio.toFixed(2)}:1`;
+    $("#contrast-normal").textContent = pass(normal);
+    $("#contrast-large").textContent = pass(large);
+    $("#contrast-aaa").textContent = pass(aaa);
+    [ ["#contrast-normal", normal], ["#contrast-large", large], ["#contrast-aaa", aaa] ].forEach(([id, ok]) => $(id).className = ok ? "status-pass" : "status-fail");
+    $("#contrast-fg").value = contrastState.fg; $("#contrast-fg-hex").value = contrastState.fg;
+    $("#contrast-bg").value = contrastState.bg; $("#contrast-bg-hex").value = contrastState.bg;
+  }
+  function bindColorPair(colorId, textId, key, render) {
+    $(colorId).addEventListener("input", e => { contrastState[key] = e.target.value.toUpperCase(); render(); });
+    $(textId).addEventListener("change", e => { let v=e.target.value.trim(); if(!v.startsWith("#"))v="#"+v; if(isValidHex(v)){contrastState[key]=v.toUpperCase();render();}else showToast("Enter a valid 6-digit HEX color"); });
+  }
+  bindColorPair("#contrast-fg", "#contrast-fg-hex", "fg", renderContrast);
+  bindColorPair("#contrast-bg", "#contrast-bg-hex", "bg", renderContrast);
+  $("#contrast-swap").addEventListener("click", () => { [contrastState.fg, contrastState.bg] = [contrastState.bg, contrastState.fg]; renderContrast(); });
+
+  // ---------- 6. SHADOW GENERATOR ----------
+  const shadowDefaults = { x:0, y:14, blur:32, spread:0, opacity:18, color:"#6D45D9" };
+  function shadowValue() {
+    const rgba = hexToRgb(shadowDefaults.color);
+    return `${shadowDefaults.x}px ${shadowDefaults.y}px ${shadowDefaults.blur}px ${shadowDefaults.spread}px rgba(${rgba.r}, ${rgba.g}, ${rgba.b}, ${(shadowDefaults.opacity/100).toFixed(2)})`;
+  }
+  function renderShadow() {
+    ["x","y","blur","spread","opacity"].forEach(k => $(`#shadow-${k}-value`).textContent = `${shadowDefaults[k]}${k === "opacity" ? "%" : "px"}`);
+    const css = `box-shadow: ${shadowValue()};`;
+    $("#shadow-preview").style.boxShadow = shadowValue();
+    $("#shadow-css-output").textContent = css;
+  }
+  ["x","y","blur","spread","opacity"].forEach(k => $(`#shadow-${k}`).addEventListener("input", e => { shadowDefaults[k]=Number(e.target.value); renderShadow(); }));
+  $("#shadow-color").addEventListener("input", e => { shadowDefaults.color=e.target.value.toUpperCase(); renderShadow(); });
+  $("#shadow-copy").addEventListener("click", () => copyText($("#shadow-css-output").textContent, "Shadow CSS copied"));
+  $("#shadow-reset").addEventListener("click", () => { Object.assign(shadowDefaults,{x:0,y:14,blur:32,spread:0,opacity:18,color:"#6D45D9"}); ["x","y","blur","spread","opacity"].forEach(k=>$(`#shadow-${k}`).value=shadowDefaults[k]); $("#shadow-color").value=shadowDefaults.color; renderShadow(); });
+
+  // ---------- 7. BORDER RADIUS GENERATOR ----------
+  const radiusDefaults = { tl:24, tr:24, br:24, bl:24 };
+  function renderRadius() {
+    const vals = ["tl","tr","br","bl"].map(k => `${radiusDefaults[k]}%`);
+    ["tl","tr","br","bl"].forEach((k,i) => { $(`#radius-${k}`).value=radiusDefaults[k]; $(`#radius-${k}-value`).textContent=vals[i]; });
+    const css = `border-radius: ${vals.join(" ")};`;
+    $("#radius-shape").style.borderRadius = vals.join(" ");
+    $("#radius-css-output").textContent = css;
+  }
+  ["tl","tr","br","bl"].forEach(k => $(`#radius-${k}`).addEventListener("input", e => {radiusDefaults[k]=Number(e.target.value);renderRadius();}));
+  $("#radius-copy").addEventListener("click", () => copyText($("#radius-css-output").textContent,"Border-radius CSS copied"));
+  $("#radius-uniform").addEventListener("click", () => { const v=radiusDefaults.tl; Object.keys(radiusDefaults).forEach(k=>radiusDefaults[k]=v); renderRadius(); });
+  $("#radius-random").addEventListener("click", () => { Object.keys(radiusDefaults).forEach(k=>radiusDefaults[k]=Math.floor(Math.random()*46)+5); renderRadius(); });
+
+  // ---------- 8. CSS PLAYGROUND ----------
+  const defaultPlaygroundCss = $("#playground-css").value;
+  function renderPlayground() {
+    const styleId = "pf-playground-live-style";
+    let style = document.getElementById(styleId);
+    if (!style) { style=document.createElement("style"); style.id=styleId; document.head.appendChild(style); }
+    // Scope user CSS to the preview card to avoid changing the PixelForge interface.
+    const scoped = $("#playground-css").value.replace(/(^|})\s*([^@}][^{]*)\{/g, (m, close, selector) => `${close} #playground-preview ${selector.trim().split(",").map(s=>s.trim()).join(", #playground-preview ")} {`);
+    style.textContent = scoped;
+  }
+  $("#playground-css").addEventListener("input", renderPlayground);
+  $("#playground-copy").addEventListener("click", () => copyText($("#playground-css").value,"Playground CSS copied"));
+  $("#playground-reset").addEventListener("click", () => { $("#playground-css").value=defaultPlaygroundCss; renderPlayground(); showToast("Default CSS restored"); });
+
+  // ---------- 9. DESIGN INSPIRATION ----------
+  const inspirationSets = [
+    {name:"Violet Studio", mood:"Modern · Creative", colors:["#6D45D9","#A78BFA","#EDE9FE","#21143D","#FFFFFF"]},
+    {name:"Ocean Calm", mood:"Fresh · Focused", colors:["#155E75","#0891B2","#A5F3FC","#164E63","#F0FDFA"]},
+    {name:"Sunset Club", mood:"Warm · Bold", colors:["#BE4B36","#F08A5D","#F7C873","#532B2B","#FFF7ED"]},
+    {name:"Soft Minimal", mood:"Quiet · Neutral", colors:["#343A40","#ADB5BD","#E9ECEF","#F8F9FA","#FFFFFF"]},
+    {name:"Forest Works", mood:"Natural · Grounded", colors:["#315C43","#6B8F71","#B7C9A8","#24352A","#F4F5EC"]},
+    {name:"Electric Pop", mood:"Playful · Digital", colors:["#5B21B6","#C026D3","#F0ABFC","#111827","#FDF4FF"]}
+  ];
+  function renderInspiration() {
+    const grid=$("#inspiration-grid"); grid.innerHTML="";
+    inspirationSets.forEach(set=>{
+      const card=document.createElement("article"); card.className="inspiration-card";
+      const swatches=set.colors.map(c=>`<button type="button" class="inspiration-swatch" data-color="${c}" title="Copy ${c}" style="background:${c}"></button>`).join("");
+      card.innerHTML=`<div class="inspiration-swatches">${swatches}</div><div class="inspiration-card-info"><div><h3>${set.name}</h3><p>${set.mood}</p></div><button class="btn btn-primary btn-sm apply-inspiration" type="button">Use palette</button></div>`;
+      $$(".inspiration-swatch",card).forEach(btn=>btn.addEventListener("click",()=>copyText(btn.dataset.color,`Copied ${btn.dataset.color}`)));
+      $(".apply-inspiration",card).addEventListener("click",()=>{
+        colorState.swatches=set.colors.map(hex=>({hex,locked:false})); colorState.count=5; colorState.harmony="analogous";
+        $("#swatch-count").value="5"; $("#harmony-select").value="analogous"; colorState.baseHex=set.colors[0]; $("#base-color-input").value=set.colors[0]; $("#base-color-hex").value=set.colors[0]; renderPalette(); activateTab("colors"); showToast(`${set.name} palette applied`);
+      });
+      grid.appendChild(card);
+    });
+  }
+
   // ---------- Init ----------
   buildPalette(true);
   renderGradientPresets();
   renderGradient();
   renderFontPairings();
   renderComponents();
+  renderContrast();
+  renderShadow();
+  renderRadius();
+  renderPlayground();
+  renderInspiration();
 })();
