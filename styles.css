@@ -1067,7 +1067,20 @@ input[type="range"] { accent-color: var(--accent); }
 [data-theme="dark"] .generator-preview { background:radial-gradient(circle at 20% 15%,#332653,transparent 42%),var(--surface); }
 #shadow-preview, .radius-shape { width:min(270px,100%); min-height:170px; display:grid; place-items:center; background:var(--surface); color:var(--text); border:1px solid var(--border); font:700 1.1rem var(--font-display); }
 #shadow-preview { border-radius:18px; }
-.radius-shape { background:linear-gradient(135deg,#8b5cf6,#c4b5fd); color:white; border:0; }
+.radius-shape {
+    width: 270px;
+    height: 170px;
+    min-height: 170px;
+    margin: 20px auto;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #7c3aed, #c4b5fd);
+    color: white;
+    border: 2px solid #a78bfa;
+    border-radius: 30px;
+    box-shadow: 0 8px 25px rgba(124, 58, 237, 0.3);
+    transition: border-radius 0.2s ease;
+}
 .generator-controls { gap:1.1rem; }
 .generated-code { white-space:pre-wrap; overflow-wrap:anywhere; margin:0; padding:1rem; border-radius:10px; background:var(--bg); border:1px solid var(--border); font: .8rem/1.6 var(--font-mono); color:var(--text); }
 .playground-layout { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
