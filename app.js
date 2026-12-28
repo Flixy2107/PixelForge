@@ -869,6 +869,7 @@
   $("#radius-copy").addEventListener("click", () => copyText($("#radius-css-output").textContent,"Border-radius CSS copied"));
   $("#radius-uniform").addEventListener("click", () => { const v=radiusDefaults.tl; Object.keys(radiusDefaults).forEach(k=>radiusDefaults[k]=v); renderRadius(); });
   $("#radius-random").addEventListener("click", () => { Object.keys(radiusDefaults).forEach(k=>radiusDefaults[k]=Math.floor(Math.random()*46)+5); renderRadius(); });
+  renderRadius();
 
   // ---------- 8. CSS PLAYGROUND ----------
   const defaultPlaygroundCss = $("#playground-css").value;
