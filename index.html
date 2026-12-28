@@ -39,6 +39,11 @@
         <button class="nav-tab" data-tab="gradients" id="nav-gradients" type="button">Gradients</button>
         <button class="nav-tab" data-tab="fonts" id="nav-fonts" type="button">Fonts</button>
         <button class="nav-tab" data-tab="components" id="nav-components" type="button">Components</button>
+        <button class="nav-tab" data-tab="contrast" type="button">Contrast</button>
+        <button class="nav-tab" data-tab="shadows" type="button">Shadows</button>
+        <button class="nav-tab" data-tab="radius" type="button">Radius</button>
+        <button class="nav-tab" data-tab="playground" type="button">Playground</button>
+        <button class="nav-tab" data-tab="inspiration" type="button">Inspiration</button>
       </nav>
 
       <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
@@ -58,11 +63,11 @@
       <div class="hero-copy">
         <h1 id="hero-title">Design smarter.<br />Create faster.</h1>
         <p class="hero-subtitle">
-          A free browser toolkit for palettes, gradients, Google Font pairings, and clean HTML/CSS components. Zero sign-ups, zero APIs, everything runs locally.
+          A free browser toolkit for colors, gradients, typography, components, and practical CSS helpers. No sign-ups or paid APIs.
         </p>
       </div>
       <div class="hero-meta" aria-label="Toolkit highlights">
-        <div class="meta-item"><strong>4</strong><span>Tools in one place</span></div>
+        <div class="meta-item"><strong>9</strong><span>Tools in one place</span></div>
         <div class="meta-item"><strong>$0</strong><span>No subscriptions</span></div>
         <div class="meta-item"><strong>1-Click</strong><span>Copy &amp; export</span></div>
       </div>
@@ -264,6 +269,70 @@
       </div>
 
       <div class="components-grid" id="components-grid"></div>
+    </section>
+
+    <!-- ===================== CONTRAST CHECKER ===================== -->
+    <section class="tool-panel" id="panel-contrast" data-panel="contrast" aria-labelledby="contrast-heading">
+      <div class="panel-header"><div><h2 id="contrast-heading">Contrast Checker</h2><p>Check text readability and WCAG contrast guidance before using a color combination.</p></div></div>
+      <div class="toolbar">
+        <label class="field">Text color <span class="color-chip-input"><input type="color" id="contrast-fg" value="#FFFFFF"><input type="text" id="contrast-fg-hex" value="#FFFFFF" maxlength="7" aria-label="Text color hex"></span></label>
+        <label class="field">Background <span class="color-chip-input"><input type="color" id="contrast-bg" value="#6D45D9"><input type="text" id="contrast-bg-hex" value="#6D45D9" maxlength="7" aria-label="Background color hex"></span></label>
+        <button class="btn btn-secondary" id="contrast-swap" type="button">Swap colors</button>
+      </div>
+      <div class="contrast-layout"><div class="contrast-preview" id="contrast-preview"><strong>Readable design starts here.</strong><span>Preview your text and background colors.</span></div><div class="controls-card contrast-results"><div><span class="result-label">Contrast ratio</span><strong id="contrast-ratio">—</strong></div><div class="result-grid"><div><span>Normal text</span><strong id="contrast-normal">—</strong></div><div><span>Large text</span><strong id="contrast-large">—</strong></div><div><span>AAA normal</span><strong id="contrast-aaa">—</strong></div></div><p class="helper-copy">WCAG AA recommends at least 4.5:1 for normal text and 3:1 for large text. AAA uses 7:1 and 4.5:1.</p></div></div>
+    </section>
+
+    <!-- ===================== SHADOW GENERATOR ===================== -->
+    <section class="tool-panel" id="panel-shadows" data-panel="shadows" aria-labelledby="shadows-heading">
+      <div class="panel-header"><div><h2 id="shadows-heading">Shadow Generator</h2><p>Adjust a soft CSS box shadow and copy the result.</p></div><div class="panel-actions"><button class="btn btn-secondary" id="shadow-reset" type="button">Reset</button><button class="btn btn-primary" id="shadow-copy" type="button">Copy CSS</button></div></div>
+      <div class="generator-layout"><div class="generator-preview shadow-preview-wrap"><div id="shadow-preview">PixelForge card</div></div><div class="controls-card generator-controls">
+        <label class="control-group"><span class="control-label-row">Horizontal offset <b id="shadow-x-value">0px</b></span><input type="range" id="shadow-x" min="-30" max="30" value="0"></label>
+        <label class="control-group"><span class="control-label-row">Vertical offset <b id="shadow-y-value">14px</b></span><input type="range" id="shadow-y" min="-30" max="40" value="14"></label>
+        <label class="control-group"><span class="control-label-row">Blur <b id="shadow-blur-value">32px</b></span><input type="range" id="shadow-blur" min="0" max="80" value="32"></label>
+        <label class="control-group"><span class="control-label-row">Spread <b id="shadow-spread-value">0px</b></span><input type="range" id="shadow-spread" min="-20" max="30" value="0"></label>
+        <label class="field">Shadow color <input type="color" id="shadow-color" value="#6D45D9"></label>
+        <label class="control-group"><span class="control-label-row">Opacity <b id="shadow-opacity-value">18%</b></span><input type="range" id="shadow-opacity" min="0" max="80" value="18"></label>
+        <pre class="generated-code" id="shadow-css-output"></pre>
+      </div></div>
+    </section>
+
+    <!-- ===================== RADIUS GENERATOR ===================== -->
+    <section class="tool-panel" id="panel-radius" data-panel="radius" aria-labelledby="radius-heading">
+      <div class="panel-header"><div><h2 id="radius-heading">Border Radius Generator</h2><p>Shape a card or blob, then copy the CSS border-radius value.</p></div><div class="panel-actions"><button class="btn btn-secondary" id="radius-copy" type="button">Copy CSS</button></div></div>
+      <div class="generator-layout"><div class="generator-preview"><div class="radius-shape" id="radius-shape">Shape preview</div></div><div class="controls-card generator-controls">
+        <label class="control-group"><span class="control-label-row">Top left <b id="radius-tl-value">24%</b></span><input type="range" id="radius-tl" min="0" max="50" value="24"></label>
+        <label class="control-group"><span class="control-label-row">Top right <b id="radius-tr-value">24%</b></span><input type="range" id="radius-tr" min="0" max="50" value="24"></label>
+        <label class="control-group"><span class="control-label-row">Bottom right <b id="radius-br-value">24%</b></span><input type="range" id="radius-br" min="0" max="50" value="24"></label>
+        <label class="control-group"><span class="control-label-row">Bottom left <b id="radius-bl-value">24%</b></span><input type="range" id="radius-bl" min="0" max="50" value="24"></label>
+        <div class="panel-actions"><button class="btn btn-secondary btn-sm" id="radius-uniform" type="button">Use same radius</button><button class="btn btn-secondary btn-sm" id="radius-random" type="button">Random shape</button></div>
+        <pre class="generated-code" id="radius-css-output"></pre>
+      </div></div>
+    </section>
+
+    <!-- ===================== CSS PLAYGROUND ===================== -->
+    <section class="tool-panel" id="panel-playground" data-panel="playground" aria-labelledby="playground-heading">
+      <div class="panel-header"><div><h2 id="playground-heading">CSS Playground</h2><p>Edit the CSS and see the result instantly. Changes stay in this browser session.</p></div><div class="panel-actions"><button class="btn btn-secondary" id="playground-reset" type="button">Reset CSS</button><button class="btn btn-primary" id="playground-copy" type="button">Copy CSS</button></div></div>
+      <div class="playground-layout"><label class="playground-editor"><span class="editor-label">CSS editor</span><textarea id="playground-css" spellcheck="false">.demo-card {
+  background: #6D45D9;
+  color: white;
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 14px 32px #6D45D933;
+}
+.demo-card button {
+  background: white;
+  color: #5933bd;
+  border: 0;
+  border-radius: 9px;
+  padding: 10px 14px;
+  font-weight: 700;
+}</textarea></label><div class="playground-result"><span class="editor-label">Live preview</span><div class="playground-canvas"><div id="playground-preview"><article class="demo-card"><h3>Make it yours.</h3><p>Change the CSS to customize this card.</p><button type="button">Explore design</button></article></div></div></div></div>
+    </section>
+
+    <!-- ===================== INSPIRATION ===================== -->
+    <section class="tool-panel" id="panel-inspiration" data-panel="inspiration" aria-labelledby="inspiration-heading">
+      <div class="panel-header"><div><h2 id="inspiration-heading">Design Inspiration</h2><p>Start with a curated mini design system. Apply its colors to your palette or component tools.</p></div></div>
+      <div class="inspiration-grid" id="inspiration-grid"></div>
     </section>
   </main>
 
