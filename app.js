@@ -45,6 +45,8 @@
 
   // ---------- Navigation Tabs ----------
   function activateTab(tabName) {
+    const settings = $("#account-settings");
+    if (settings) settings.hidden = true;
     $$(".nav-tab").forEach((btn) => {
       btn.classList.toggle("is-active", btn.dataset.tab === tabName);
     });
@@ -404,7 +406,7 @@
     if (["input", "textarea", "select", "button"].includes(tag)) return;
     if (!$("#panel-colors").classList.contains("is-active")) return;
     e.preventDefault();
-    buildPalette(false);
+    $("#btn-generate-palette").click();
   });
 
   // ---------- 2. GRADIENT MAKER ----------
@@ -869,7 +871,6 @@
   $("#radius-copy").addEventListener("click", () => copyText($("#radius-css-output").textContent,"Border-radius CSS copied"));
   $("#radius-uniform").addEventListener("click", () => { const v=radiusDefaults.tl; Object.keys(radiusDefaults).forEach(k=>radiusDefaults[k]=v); renderRadius(); });
   $("#radius-random").addEventListener("click", () => { Object.keys(radiusDefaults).forEach(k=>radiusDefaults[k]=Math.floor(Math.random()*46)+5); renderRadius(); });
-  renderRadius();
 
   // ---------- 8. CSS PLAYGROUND ----------
   const defaultPlaygroundCss = $("#playground-css").value;

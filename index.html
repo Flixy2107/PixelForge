@@ -4,10 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PixelForge — Free Online Design Toolkit</title>
-  <meta
-    name="description"
-    content="Design smarter and create faster with PixelForge: free color palette generator, CSS gradient maker, curated Google Font pairings, and copy-paste UI components. No sign-up, no API required."
-  />
+  <meta name="description" content="PixelForge is a modern browser-based design toolkit for colors, gradients, typography, components, and CSS." />
 
   <!-- Google Fonts (100% free) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,9 +14,10 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=sandbox1" />
 </head>
 <body>
+  <div class="sandbox-banner" role="status"><strong>TEST MODE</strong> · Stripe sandbox only. No real charges. Use test payment details only.</div>
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand" id="brand-logo" aria-label="PixelForge Home">
@@ -58,12 +56,65 @@
     </div>
   </header>
 
+  <section class="auth-shell" id="auth-shell" aria-labelledby="auth-title">
+    <div class="auth-card">
+      <div class="auth-brand"><span class="brand-mark">✦</span><span>PixelForge</span></div>
+      <p class="auth-eyebrow">YOUR DESIGN WORKSPACE</p>
+      <h1 id="auth-title">Create better. Build faster.</h1>
+      <p class="auth-copy">Sign in or create an account to open your PixelForge workspace.</p>
+      <div class="auth-tabs"><button type="button" class="auth-tab active" data-auth-mode="signin">Sign in</button><button type="button" class="auth-tab" data-auth-mode="signup">Create account</button></div>
+      <form id="auth-form">
+        <label class="auth-field" id="auth-name-wrap" hidden>Display name<input id="auth-name" type="text" autocomplete="name" maxlength="60" placeholder="Your name"></label>
+        <label class="auth-field">Email<input id="auth-email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+        <label class="auth-field">Password<input id="auth-password" type="password" autocomplete="current-password" required minlength="8" placeholder="At least 8 characters"></label>
+        <button class="auth-submit" id="auth-submit" type="submit">Sign in</button>
+      </form>
+      <button class="auth-link" id="auth-reset" type="button">Forgot password?</button>
+      <p class="auth-message" id="auth-message" role="status" aria-live="polite"></p>
+      <p class="auth-footnote">Account access is protected by your sign-in session. Never share your password.</p>
+    </div>
+  </section>
+  <div class="account-bar" id="account-bar" hidden>
+    <span id="account-email"></span>
+    <button class="account-open-btn" id="account-open" type="button">My Account</button>
+  </div>
+  <section class="account-settings" id="account-settings" hidden aria-labelledby="account-settings-title">
+    <div class="account-settings-card">
+      <div class="account-settings-head">
+        <div><p class="auth-eyebrow">YOUR PROFILE</p><h2 id="account-settings-title">Account settings</h2></div>
+        <button class="account-close-btn" id="account-close" type="button" aria-label="Close account settings">×</button>
+      </div>
+      <p class="account-detail">Signed in as <strong id="account-settings-email"></strong></p>
+      <p class="account-detail">Current plan: <strong id="account-plan">Free</strong></p>
+      <button type="button" id="sandbox-portal" class="btn btn-secondary" hidden>TEST MODE · Manage subscription</button>
+      <section class="account-usage" aria-labelledby="account-usage-title">
+        <h3 id="account-usage-title">Free tool usage</h3>
+        <p class="account-detail">Each free tool includes 5 uses every 72 hours. Your usage is saved to your account.</p>
+        <div id="account-usage-list" class="account-usage-list">
+          <p class="account-detail">Sign in to load your usage.</p>
+        </div>
+      </section>
+      <form id="account-profile-form">
+        <label class="auth-field">Display name<input id="account-display-name" type="text" maxlength="60" autocomplete="nickname"></label>
+        <button class="auth-submit" type="submit">Save display name</button>
+      </form>
+      <form id="account-password-form">
+        <h3>Change password</h3>
+        <label class="auth-field">New password<input id="account-new-password" type="password" minlength="8" autocomplete="new-password" required placeholder="At least 8 characters"></label>
+        <label class="auth-field">Confirm new password<input id="account-confirm-password" type="password" minlength="8" autocomplete="new-password" required placeholder="Enter it again"></label>
+        <button class="auth-submit" type="submit">Update password</button>
+      </form>
+      <p class="auth-message" id="account-message" role="status" aria-live="polite"></p>
+      <button class="account-signout-btn" id="sign-out" type="button">Sign out</button>
+    </div>
+  </section>
+
   <main id="top" class="container main-content">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <h1 id="hero-title">Design smarter.<br />Create faster.</h1>
         <p class="hero-subtitle">
-          A free browser toolkit for colors, gradients, typography, components, and practical CSS helpers. No sign-ups or paid APIs.
+          A design workspace for colors, gradients, typography, components, and practical CSS helpers.
         </p>
       </div>
       <div class="hero-meta" aria-label="Toolkit highlights">
@@ -338,13 +389,16 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span><strong>PixelForge</strong> — Free, open design toolkit. Runs 100% in your browser.</span>
-      <span>Built for GitHub Pages · No cookies · No tracking</span>
+      <span><strong>PixelForge</strong> — Design tools for your next idea.</span>
+      <span>PixelForge account required</span>
     </div>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="app.js?v=sandbox1"></script>
+  <script src="auth.js"></script>
 </body>
 </html>
